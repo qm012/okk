@@ -5,11 +5,12 @@
 
 version: 2
 updates:
-  - package-ecosystem: github-actions
-    directory: /
+  - package-ecosystem: "gomod" # See documentation for possible values
+    directory: "/" # Location of package manifests
+    labels:
+      - "🤖 Dependencies"
     schedule:
-      interval: weekly
-  - package-ecosystem: gomod
-    directory: /
-    schedule:
-      interval: weekly
+      interval: "daily"
+    commit-message:
+      prefix: "chore(deps)"
+
